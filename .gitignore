@@ -13,9 +13,15 @@
 **/IndividualParameters/
 **/ChartsData/
 **/Tests/
-**/predictions.txt
+**/predictions*.txt
+**/ChartsFigures/
 **/.Internals/
 **/FisherInformation/
+
+# ---- Figures: only the two aggregate figures in figures/ are kept ----
+*.png
+!figures/fig1_model_schematic.png
+!figures/fig3_forest_hazard_ratios.png
 
 # ---- R / OS clutter ----
 .Rhistory

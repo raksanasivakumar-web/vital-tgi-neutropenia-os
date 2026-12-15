@@ -6,8 +6,9 @@ comparator arm of the phase III VITAL trial (EFC10261, NCT00532155), using patie
 
 **Main findings.** In 453 docetaxel-treated patients, tumour growth rate, baseline tumour size, tumour
 shrinkage rate and baseline neutrophil count independently predicted overall survival in a simultaneous
-joint model (likelihood-ratio test for the tumour links: p ≈ 9 × 10⁻²⁵). Individual sensitivity to
-docetaxel-induced myelosuppression did not (HR 0.81, 95% CI 0.59–1.12). Two-stage analysis
+joint model (likelihood-ratio test for the tumour links: p ≈ 9 × 10⁻²⁵). Evidence that individual
+sensitivity to docetaxel-induced myelosuppression adds to this was weak (HR 0.81 per doubling,
+95% CI 0.59–1.12; likelihood-ratio p = 0.017, within Monte Carlo error and not supported by BICc). Two-stage analysis
 underestimated the tumour growth rate effect because of η-shrinkage (43%).
 
 Manuscript: *in preparation*.
@@ -28,7 +29,8 @@ Platform Agreement, the data may not be redistributed. To reproduce the analysis
 
 | Folder | Contents |
 | --- | --- |
-| `R/` | Dataset construction and the landmark analysis |
+| `R/` | Dataset construction, landmark analysis, Table 1 and Figure 2 scripts |
+| `figures/` | Figure 1 (model schematic) and Figure 3 (hazard ratios); Figure 2 shows patient-level data and is not included |
 | `models/` | Monolix structural models (Mlxtran) |
 | `monolix/` | Monolix project files (`.mlxtran`) and aggregate results |
 | `results/` | Run log with −2LL and BICc for every model |
@@ -44,6 +46,8 @@ Platform Agreement, the data may not be redistributed. To reproduce the analysis
 | 5 | `R/04_make_os_cov.R`, then `R/03_analysis_datasets.R` again | `vital_os_cov.csv` and the joint datasets |
 | 6 | Monolix: run05–06 (two-stage), run07–08 (`joint_stein_weibull.txt`), run09 (`joint_full_tgi_anc_os.txt`), run10 | Joint models |
 | 7 | `R/05_landmark_wk8.R` | Day-56 landmark Cox model (printed) |
+| 8 | `R/06_table1_characteristics.R` | Table 1 counts (printed) |
+| 9 | Monolix: Export → Export charts data for run09, then `R/07_figure2_diagnostics.R` | Figure 2 PNG, saved outside the repository |
 
 All CSVs are written next to the SAS files, outside this repository.
 
@@ -61,7 +65,7 @@ All CSVs are written next to the SAS files, outside this repository.
 
 ## Software
 
-Monolix 2024R1 (Lixoft) · R 4.6.0 with haven, dplyr, tidyr, survival.
+Monolix 2024R1 (Lixoft) · R 4.6.0 with haven, dplyr, tidyr, survival (Figure 2 uses base R graphics).
 
 ## Citation and licence
 
