@@ -1,0 +1,71 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_sld.csv'}
+delimiter = comma
+header={ID, TIME, AMT, ADM, DV, YTYPE, CENS, LIMIT, AGE, SEX, BSA}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+AMT = {use=amount}
+ADM = {use=administration}
+DV = {use=observation, type=continuous}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {BASE_pop, omega_BASE, KG_pop, omega_KG, KS_pop, omega_KS}
+
+DEFINITION:
+BASE = {distribution=logNormal, typical=BASE_pop, sd=omega_BASE}
+KG = {distribution=logNormal, typical=KG_pop, sd=omega_KG}
+KS = {distribution=logNormal, typical=KS_pop, sd=omega_KS}
+
+[LONGITUDINAL]
+input = {a, b}
+
+file = 'tgi_stein.txt'
+
+DEFINITION:
+DV = {distribution=normal, prediction=SLD, errorModel=combined1(a, b)}
+
+<FIT>
+data = 'DV'
+model = DV
+
+<PARAMETER>
+BASE_pop = {value=90, method=MLE}
+KG_pop = {value=0.001, method=MLE}
+KS_pop = {value=0.005, method=MLE}
+a = {value=1, method=MLE}
+b = {value=0.3, method=MLE}
+c = {value=1, method=FIXED}
+omega_BASE = {value=1, method=MLE}
+omega_KG = {value=1, method=MLE}
+omega_KS = {value=1, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run01_stein'
+

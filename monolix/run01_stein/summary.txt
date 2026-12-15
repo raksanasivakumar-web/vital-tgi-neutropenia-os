@@ -1,0 +1,110 @@
+********************************************************************************
+*                        run01_stein.mlxtran                                   *
+*                        December 09, 2026 at 09:30:27                         *
+*                        Monolix version : 2024R1                              *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+BASE_pop   :                          77.2      2.45      3.17      72.6      82.2
+KS_pop     :                       0.00055  0.000101      18.4  0.000387  0.000783
+KG_pop     :                       0.00059  7.01e-05      11.9  0.000469  0.000743
+
+Standard Deviation of the Random Effects -
+omega_BASE :                         0.655    0.0226      3.46     0.612     0.701
+omega_KS   :                          1.67     0.129      7.72      1.44      1.94
+omega_KG   :                          1.19    0.0881      7.39      1.03      1.38
+
+Error Model Parameters -------------------
+a          :                          2.36     0.194      8.24      2.01      2.77
+b          :                        0.0872     0.004      4.59    0.0798    0.0954
+
+Elapsed time (seconds):      6.8
+Exploratory phase iterations:      161 (Autostop)
+Smoothing phase iterations:        113 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                 min            Q1        median            Q3           max  shrinkage(%)
+BASE :          11.6          50.7          82.3           123           500         0.427
+KS   :      0.000239      0.000627      0.000841       0.00165         0.102          37.5
+KG   :      2.67e-05      0.000614      0.000891       0.00124        0.0192          46.7
+
+Elapsed time (seconds):      2.6
+Iterations:      120 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                 min            Q1        median            Q3           max  shrinkage(%)
+BASE :            11          51.1          81.7           124           483          1.46
+KS   :      0.000364      0.000451       0.00055        0.0011        0.0688          37.8
+KG   :      2.78e-05      0.000546      0.000629      0.000953        0.0226          42.9
+
+Elapsed time (seconds):     0.12
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+  BASE_pop         1
+    KS_pop  0.029931         1
+    KG_pop -0.017105   0.38171         1
+omega_BASE -0.010529 -0.016306-0.0098945         1
+  omega_KS -0.017568  -0.69213  -0.22864 0.0022771         1
+  omega_KG -0.019238  -0.16138  -0.40373-0.00071995   0.13285         1
+         a-0.0011553  0.025369  0.016603 -0.015808 -0.023581  0.023529         1
+         b 0.0055812 -0.059724  -0.10412 0.0095541  0.011589  -0.11148  -0.70666         1
+
+                               min       max   max/min
+Eigen values           :      0.27         2       7.7
+
+Elapsed time (seconds):      1.2
+Iterations:       50 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :       15857.44
+Akaike Information Criteria               (AIC) :       15873.44
+Corrected Bayesian Information Criteria  (BICc) :       15913.34
+Bayesian Information Criteria             (BIC) :       15906.10
+
+Elapsed time                          (seconds) :          28.98
+CPU time                              (seconds) :          28.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 0.607
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 438
+Number of observations (DV): 1864
+Number of doses: 2407
+

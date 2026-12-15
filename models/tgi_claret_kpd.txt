@@ -1,0 +1,30 @@
+DESCRIPTION:
+Claret tumour growth inhibition model driven by a K-PD (kinetic-pharmacodynamic)
+virtual docetaxel compartment, for SLD (mm). Dose (AMT, mg) enters compartment A,
+which empties first-order with rate KDE; the elimination rate KDE*A acts as the
+exposure. Drug effect fades with resistance rate LAMBDA. Time in days.
+  BASE   : SLD at t = 0 (mm)
+  KG     : net tumour growth rate (1/day)
+  KD     : drug-induced kill rate per unit exposure (1/(mg))
+  LAMBDA : resistance (decay of drug effect) rate (1/day)
+  KDE    : K-PD elimination rate (1/day) -- start FIXED (e.g. 0.5), not identifiable without PK
+
+[LONGITUDINAL]
+input = {BASE, KG, KD, LAMBDA, KDE}
+
+PK:
+depot(target = A)
+
+EQUATION:
+t_0  = 0
+A_0  = 0
+TS_0 = BASE
+
+EXPO   = KDE * A
+ddt_A  = -KDE * A
+ddt_TS = KG*TS - KD*exp(-LAMBDA*t)*EXPO*TS
+
+SLD = TS
+
+OUTPUT:
+output = {SLD}

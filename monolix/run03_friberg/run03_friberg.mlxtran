@@ -1,0 +1,79 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_anc.csv'}
+delimiter = comma
+header={ID, TIME, AMT, ADM, DV, YTYPE, CENS, LIMIT, AGE, SEX, BSA}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+AMT = {use=amount}
+ADM = {use=administration}
+DV = {use=observation, yname='2', type=continuous}
+YTYPE = {use=observationtype}
+CENS = {use=censored}
+LIMIT = {use=limit}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {CIRC0_pop, omega_CIRC0, GAMMA_pop, omega_GAMMA, KDE_pop, MTT_pop, omega_MTT, SLOPE_pop, omega_SLOPE}
+
+DEFINITION:
+CIRC0 = {distribution=logNormal, typical=CIRC0_pop, sd=omega_CIRC0}
+GAMMA = {distribution=logNormal, typical=GAMMA_pop, sd=omega_GAMMA}
+KDE = {distribution=logNormal, typical=KDE_pop, no-variability}
+MTT = {distribution=logNormal, typical=MTT_pop, sd=omega_MTT}
+SLOPE = {distribution=logNormal, typical=SLOPE_pop, sd=omega_SLOPE}
+
+[LONGITUDINAL]
+input = {a, b}
+
+file = 'anc_friberg_kpd.txt'
+
+DEFINITION:
+y2 = {distribution=normal, prediction=ANC, errorModel=combined1(a, b)}
+
+<FIT>
+data = '2'
+model = y2
+
+<PARAMETER>
+CIRC0_pop = {value=5, method=MLE}
+GAMMA_pop = {value=0.16, method=MLE}
+KDE_pop = {value=0.05, method=MLE}
+MTT_pop = {value=3.7, method=MLE}
+SLOPE_pop = {value=0.01, method=MLE}
+a = {value=1, method=MLE}
+b = {value=0.3, method=MLE}
+c = {value=1, method=FIXED}
+omega_CIRC0 = {value=1, method=MLE}
+omega_GAMMA = {value=1, method=MLE}
+omega_MTT = {value=1, method=MLE}
+omega_SLOPE = {value=1, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run03_friberg'
+

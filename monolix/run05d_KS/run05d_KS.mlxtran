@@ -1,0 +1,62 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_os_cov.csv'}
+delimiter = comma
+header={ID, TIME, DV, AGE, SEX, BSA, BASE, KS, KG, CIRC0, MTT, GAMMA, SLOPE, lKG, lKS, lBASE, lSLOPE, lCIRC0}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+DV = {use=observation, type=event}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+lKG = {use=covariate, type=continuous}
+lKS = {use=covariate, type=continuous}
+lBASE = {use=covariate, type=continuous}
+lSLOPE = {use=covariate, type=continuous}
+lCIRC0 = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, lBASE, lCIRC0, lKG, lKS, lSLOPE, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {Te_pop, p_pop, lKS, beta_Te_lKS}
+
+DEFINITION:
+Te = {distribution=logNormal, typical=Te_pop, covariate=lKS, coefficient=beta_Te_lKS, no-variability}
+p = {distribution=logNormal, typical=p_pop, no-variability}
+
+[LONGITUDINAL]
+file = 'os_weibull.txt'
+
+<FIT>
+data = 'DV'
+model = Death
+
+<PARAMETER>
+Te_pop = {value=498, method=MLE}
+beta_Te_lKS = {value=0, method=MLE}
+p_pop = {value=1.35, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run05d_KS'
+

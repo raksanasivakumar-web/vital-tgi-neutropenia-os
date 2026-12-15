@@ -1,0 +1,83 @@
+********************************************************************************
+*                        run05e_BASE.mlxtran                                   *
+*                        December 09, 2026 at 14:22:02                         *
+*                        Monolix version : 2024R1                              *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+Te_pop        :                        486      20.3      4.19       448       527
+beta_Te_lBASE :                     -0.406     0.068      16.8     -0.54    -0.273
+p_pop         :                       1.39    0.0639      4.61      1.27      1.52
+
+Elapsed time (seconds):      1.5
+Exploratory phase iterations:        6 (Autostop)
+Smoothing phase iterations:          2 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+               min            Q1        median            Q3           max  shrinkage(%)
+Te :           236           410           486           588      1.09e+03           nan
+p  :          1.39          1.39          1.39          1.39          1.39           nan
+
+Elapsed time (seconds):    0.054
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+       Te_pop         1
+beta_Te_lBASE -0.064744         1
+        p_pop 0.0089777   0.19176         1
+
+                               min       max   max/min
+Eigen values           :      0.79       1.2       1.5
+
+Elapsed time (seconds):     0.09
+Iterations:        1 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :        4253.12
+Akaike Information Criteria               (AIC) :        4259.12
+Corrected Bayesian Information Criteria  (BICc) :        4273.44
+Bayesian Information Criteria             (BIC) :        4271.36
+
+Elapsed time                          (seconds) :           0.02
+CPU time                              (seconds) :           0.00
+MonteCarlo size (is):        1 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 0.000
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 438
+Number of observations (DV): 876
+Number of doses: 0
+

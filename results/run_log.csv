@@ -1,0 +1,26 @@
+run,model,n_patients,minus2LL,BICc,outcome
+run01,Stein TGI,438,15857.44,15913.34,selected tumour model
+run02,Claret K-PD TGI,438,15988.8,,rejected (dOFV +131)
+run03,Friberg K-PD myelosuppression,453,18516.88,18599.49,selected ANC model
+run04,Weibull OS,453,4445.94,4459.56,base OS model
+run04b,Weibull OS (two-stage population),438,4289.29,4302.84,reference for screening
+run05a,two-stage + lKG on Te,438,4280.23,4300.55,univariable screening
+run05b,two-stage + lSLOPE on Te,438,4286.70,4307.03,univariable screening (n.s.)
+run05c,two-stage + lCIRC0 on Te,438,4219.39,4239.72,univariable screening
+run05d,two-stage + lKS on Te,438,4234.46,4254.78,univariable screening
+run05e,two-stage + lBASE on Te,438,4253.12,4273.44,univariable screening
+run06a,two-stage CIRC0+KS,438,4178.66,4205.76,forward selection
+run06b,two-stage CIRC0+KS+BASE,438,4141.83,4175.70,forward selection
+run06c,two-stage CIRC0+KS+BASE+KG,438,4133.13,4173.78,final two-stage model
+run06d,two-stage + SLOPE,438,4131.23,4178.66,SLOPE not retained
+run07,joint Stein TGI + Weibull OS + baseline ANC,453,20115.91,20221.45,main model
+run07b,run07 with tumour links fixed to 0,453,20230.99,20312.75,LRT p ~ 9e-25
+run08,run07 + ECOG,453,20109.92,20231.31,sensitivity (ECOG borderline)
+run09,full TGI + ANC + OS joint model,453,38842.6,38984.54,neutropenia link n.s.
+run09b,run09 started from bSLOPE = 0.3,453,38857.15,38999.1,bSLOPE -> 0.00022 (HR 1.00); worse optimum than run09 (dOFV +14.6)
+run09c,run09 with bSLOPE fixed to 0 (from run09 estimates),453,38848.3,38981.42,LRT vs run09 dOFV 5.7 (1 df; p ~ 0.017); BICc favours run09c; within MC error
+run10,joint TGI-OS scans <= day 56 (combined error),453,12185.49,12285.94,did not fully converge
+run10b,joint TGI-OS scans <= day 56 (proportional error),453,12189.23,12282.21,did not fully converge
+run10c,run10b without IIV on KS,453,12352.57,12439.43,degenerate (rejected)
+run10d,run10b with 1000 SAEM iterations,453,12197.19,12290.17,did not fully converge
+run11,log-linear TGI + OS scans <= day 56,453,12355.43,12419.91,degenerate (rejected)

@@ -1,0 +1,106 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_joint_full.csv'}
+delimiter = comma
+header={ID, TIME, AMT, ADM, DV, YTYPE, CENS, LIMIT, AGE, SEX, BSA}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+AMT = {use=amount}
+ADM = {use=administration}
+DV = {use=observation, yname={'1', '2', '3'}, type={continuous, continuous, event}}
+YTYPE = {use=observationtype}
+CENS = {use=censored}
+LIMIT = {use=limit}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {BASE_pop, omega_BASE, CIRC0_pop, omega_CIRC0, GAMMA_pop, omega_GAMMA, KDE_pop, KG_pop, omega_KG, KS_pop, omega_KS, MTT_pop, omega_MTT, SLOPE_pop, omega_SLOPE, Te_pop, bBASE_pop, bCIRC0_pop, bKG_pop, bKS_pop, bSLOPE_pop, p_pop}
+
+DEFINITION:
+BASE = {distribution=logNormal, typical=BASE_pop, sd=omega_BASE}
+CIRC0 = {distribution=logNormal, typical=CIRC0_pop, sd=omega_CIRC0}
+GAMMA = {distribution=logNormal, typical=GAMMA_pop, sd=omega_GAMMA}
+KDE = {distribution=logNormal, typical=KDE_pop, no-variability}
+KG = {distribution=logNormal, typical=KG_pop, sd=omega_KG}
+KS = {distribution=logNormal, typical=KS_pop, sd=omega_KS}
+MTT = {distribution=logNormal, typical=MTT_pop, sd=omega_MTT}
+SLOPE = {distribution=logNormal, typical=SLOPE_pop, sd=omega_SLOPE}
+Te = {distribution=logNormal, typical=Te_pop, no-variability}
+bBASE = {distribution=normal, typical=bBASE_pop, no-variability}
+bCIRC0 = {distribution=normal, typical=bCIRC0_pop, no-variability}
+bKG = {distribution=normal, typical=bKG_pop, no-variability}
+bKS = {distribution=normal, typical=bKS_pop, no-variability}
+bSLOPE = {distribution=normal, typical=bSLOPE_pop, no-variability}
+p = {distribution=logNormal, typical=p_pop, no-variability}
+
+[LONGITUDINAL]
+input = {a1, b1, a2, b2}
+
+file = 'joint_full_tgi_anc_os.txt'
+
+DEFINITION:
+y1 = {distribution=normal, prediction=SLD, errorModel=combined1(a1, b1)}
+y2 = {distribution=normal, prediction=ANC, errorModel=combined1(a2, b2)}
+
+<FIT>
+data = {'3', '1', '2'}
+model = {Death, y1, y2}
+
+<PARAMETER>
+BASE_pop = {value=76.91, method=MLE}
+CIRC0_pop = {value=6.2, method=FIXED}
+GAMMA_pop = {value=0.24, method=FIXED}
+KDE_pop = {value=0.34, method=FIXED}
+KG_pop = {value=0.00076, method=MLE}
+KS_pop = {value=0.00045, method=MLE}
+MTT_pop = {value=2.75, method=FIXED}
+SLOPE_pop = {value=0.023, method=FIXED}
+Te_pop = {value=491.1, method=MLE}
+a1 = {value=2.41, method=MLE}
+a2 = {value=0.062, method=MLE}
+b1 = {value=0.084, method=MLE}
+b2 = {value=0.32, method=MLE}
+bBASE_pop = {value=-0.35, method=MLE}
+bCIRC0_pop = {value=-0.68, method=MLE}
+bKG_pop = {value=-0.41, method=MLE}
+bKS_pop = {value=0.15, method=MLE}
+bSLOPE_pop = {value=0, method=MLE}
+c1 = {value=1, method=FIXED}
+c2 = {value=1, method=FIXED}
+omega_BASE = {value=0.66, method=MLE}
+omega_CIRC0 = {value=0.4, method=FIXED}
+omega_GAMMA = {value=0.31, method=FIXED}
+omega_KG = {value=1.15, method=MLE}
+omega_KS = {value=1.84, method=MLE}
+omega_MTT = {value=0.43, method=FIXED}
+omega_SLOPE = {value=0.53, method=FIXED}
+p_pop = {value=2.08, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run09_full'
+

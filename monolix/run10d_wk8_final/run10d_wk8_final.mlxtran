@@ -1,0 +1,85 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_joint_wk8.csv'}
+delimiter = comma
+header={ID, TIME, DV, YTYPE, AGE, SEX, BSA, lCIRC0}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+DV = {use=observation, yname={'1', '3'}, type={continuous, event}}
+YTYPE = {use=observationtype}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+lCIRC0 = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, lCIRC0, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {BASE_pop, omega_BASE, KG_pop, omega_KG, KS_pop, omega_KS, Te_pop, bBASE_pop, bKG_pop, bKS_pop, p_pop, lCIRC0, beta_Te_lCIRC0}
+
+DEFINITION:
+BASE = {distribution=logNormal, typical=BASE_pop, sd=omega_BASE}
+KG = {distribution=logNormal, typical=KG_pop, sd=omega_KG}
+KS = {distribution=logNormal, typical=KS_pop, sd=omega_KS}
+Te = {distribution=logNormal, typical=Te_pop, covariate=lCIRC0, coefficient=beta_Te_lCIRC0, no-variability}
+bBASE = {distribution=normal, typical=bBASE_pop, no-variability}
+bKG = {distribution=normal, typical=bKG_pop, no-variability}
+bKS = {distribution=normal, typical=bKS_pop, no-variability}
+p = {distribution=logNormal, typical=p_pop, no-variability}
+
+[LONGITUDINAL]
+input = {b1}
+
+file = 'joint_stein_weibull.txt'
+
+DEFINITION:
+y1 = {distribution=normal, prediction=SLD, errorModel=proportional(b1)}
+
+<FIT>
+data = {'3', '1'}
+model = {Death, y1}
+
+<PARAMETER>
+BASE_pop = {value=77.494322, method=MLE}
+KG_pop = {value=0.001286155, method=MLE}
+KS_pop = {value=0.001764263, method=MLE}
+Te_pop = {value=580.44517, method=MLE}
+b1 = {value=0.02909527, method=MLE}
+bBASE_pop = {value=-0.4232073, method=MLE}
+bKG_pop = {value=-0.3341398, method=MLE}
+bKS_pop = {value=-0.004013989, method=MLE}
+beta_Te_lCIRC0 = {value=-0.7608259000000001, method=MLE}
+c1 = {value=1, method=FIXED}
+omega_BASE = {value=0.6556018, method=MLE}
+omega_KG = {value=1.244849, method=MLE}
+omega_KS = {value=1.2591541, method=MLE}
+p_pop = {value=1.805229, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run10d_wk8_final'
+
+POPULATION:
+exploratoryiterations = 1000
+simulatedannealingiterations = 1000
+

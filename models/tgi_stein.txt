@@ -1,0 +1,16 @@
+DESCRIPTION:
+Stein (bi-exponential) tumour growth inhibition model for the sum of longest
+diameters (SLD, mm). No drug input: shrinkage (KS) and regrowth (KG) are
+empirical first-order rates. Time in days.
+  BASE : SLD at t = 0 (mm)
+  KS   : tumour shrinkage rate (1/day)
+  KG   : tumour growth rate (1/day)  -- the classic OS predictor
+
+[LONGITUDINAL]
+input = {BASE, KS, KG}
+
+EQUATION:
+SLD = BASE * (exp(-KS*t) + exp(KG*t) - 1)
+
+OUTPUT:
+output = {SLD}

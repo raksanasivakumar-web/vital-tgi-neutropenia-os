@@ -1,0 +1,26 @@
+# ---- NEVER COMMIT TRIAL DATA (Project Data Sphere agreement, Sections III.B and VIII) ----
+*.sas7bdat
+*.xpt
+*.zip
+*.csv
+!results/run_log.csv
+*.xls
+*.xlsx
+*.docx
+*.pdf
+
+# ---- Monolix outputs that contain one row per patient ----
+**/IndividualParameters/
+**/ChartsData/
+**/Tests/
+**/predictions.txt
+**/.Internals/
+**/FisherInformation/
+
+# ---- R / OS clutter ----
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.DS_Store
+Thumbs.db

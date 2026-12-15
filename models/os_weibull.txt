@@ -1,0 +1,17 @@
+DESCRIPTION:
+Weibull time-to-event model for overall survival (OS). Time in days.
+  Te : scale (characteristic survival time, days)
+  p  : shape (p > 1: hazard rises with time; p < 1: falls; p = 1: exponential)
+No random effects (one event per patient).
+
+[LONGITUDINAL]
+input = {Te, p}
+
+EQUATION:
+hazard = (p/Te) * ((t + 1e-6)/Te)^(p - 1)
+
+DEFINITION:
+Death = {type = event, maxEventNumber = 1, hazard = hazard}
+
+OUTPUT:
+output = {Death}

@@ -1,0 +1,26 @@
+DESCRIPTION:
+Simultaneous joint model: Stein TGI for SLD (mm) + Weibull hazard for overall survival.
+Each patient's tumour parameters (BASE, KS, KG) act directly on their survival scale Te,
+estimated together with the SLD data (no two-stage shrinkage bias). Time in days.
+Baseline ANC (lCIRC0) enters as a data covariate on Te through the Monolix GUI.
+
+  BASE, KS, KG : Stein parameters (random effects, as in run01)
+  Te, p        : Weibull scale (days) and shape (no random effects)
+  bBASE, bKS, bKG : power coefficients of BASE, KS, KG on Te (no random effects,
+                    NORMAL distribution so they can be negative); reference values =
+                    two-stage EBE medians (82 mm, 0.00055 /d, 0.00063 /d)
+
+[LONGITUDINAL]
+input = {BASE, KS, KG, Te, p, bBASE, bKS, bKG}
+
+EQUATION:
+SLD = BASE * (exp(-KS*t) + exp(KG*t) - 1)
+
+TeI    = Te * (BASE/82)^bBASE * (KS/0.00055)^bKS * (KG/0.00063)^bKG
+hazard = (p/TeI) * ((t + 1e-6)/TeI)^(p - 1)
+
+DEFINITION:
+Death = {type = event, maxEventNumber = 1, hazard = hazard}
+
+OUTPUT:
+output = {SLD, Death}

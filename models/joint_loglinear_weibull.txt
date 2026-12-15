@@ -1,0 +1,23 @@
+DESCRIPTION:
+Week-8 sensitivity joint model: single-rate (log-linear) tumour model + Weibull OS.
+With ~2 scans per patient, the Stein model (3 individual parameters) is not identifiable;
+here each patient has BASE and one net rate K.
+  SLD = BASE * exp(K*t)   (K > 0 growth, K < 0 shrinkage; 1/day)
+K can be negative, so it uses a NORMAL distribution and enters the hazard linearly:
+  TeI = Te * (BASE/82)^bBASE * exp(bK * K * 1000)     (K scaled per 1000 days)
+Baseline ANC (lCIRC0) enters on Te via the Monolix GUI. Time in days.
+
+[LONGITUDINAL]
+input = {BASE, K, Te, p, bBASE, bK}
+
+EQUATION:
+SLD = BASE * exp(K*t)
+
+TeI    = Te * (BASE/82)^bBASE * exp(bK * K * 1000)
+hazard = (p/TeI) * ((t + 1e-6)/TeI)^(p - 1)
+
+DEFINITION:
+Death = {type = event, maxEventNumber = 1, hazard = hazard}
+
+OUTPUT:
+output = {SLD, Death}

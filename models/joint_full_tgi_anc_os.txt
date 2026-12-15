@@ -1,0 +1,54 @@
+DESCRIPTION:
+Full joint model: Stein TGI (SLD, mm) + Friberg K-PD myelosuppression (ANC, 10^9/L)
++ Weibull overall survival. Each patient's tumour parameters (BASE, KS, KG) and
+neutrophil parameters (CIRC0 = baseline ANC, SLOPE = marrow drug sensitivity) act on
+their survival scale Te. Time in days; dose AMT in mg docetaxel.
+
+Reference values for the power terms = two-stage EBE medians:
+  BASE 82 mm, KS 0.00055 /d, KG 0.00063 /d, CIRC0 5.8 x10^9/L, SLOPE 0.024
+bCIRC0 plays the role of beta_Te_lCIRC0 in run07; bSLOPE is the neutropenia link
+(positive bSLOPE = more marrow sensitivity -> longer survival).
+
+[LONGITUDINAL]
+input = {BASE, KS, KG, CIRC0, MTT, GAMMA, SLOPE, KDE, Te, p,
+         bBASE, bKS, bKG, bCIRC0, bSLOPE}
+
+PK:
+depot(target = A)
+
+EQUATION:
+odeType = stiff
+t_0    = 0
+A_0    = 0
+PROL_0 = CIRC0
+T1_0   = CIRC0
+T2_0   = CIRC0
+T3_0   = CIRC0
+CIRC_0 = CIRC0
+
+; --- tumour (Stein) ---
+SLD = BASE * (exp(-KS*t) + exp(KG*t) - 1)
+
+; --- neutrophils (Friberg, K-PD input, saturating drug effect) ---
+KTR   = 4/MTT
+EXPO  = KDE * A
+EDRUG = SLOPE*EXPO / (1 + SLOPE*EXPO)
+FB    = (CIRC0/max(CIRC, 1e-6))^GAMMA
+ddt_A    = -KDE * A
+ddt_PROL = KTR*PROL*(1 - EDRUG)*FB - KTR*PROL
+ddt_T1   = KTR*PROL - KTR*T1
+ddt_T2   = KTR*T1   - KTR*T2
+ddt_T3   = KTR*T2   - KTR*T3
+ddt_CIRC = KTR*T3   - KTR*CIRC
+ANC = CIRC
+
+; --- survival (Weibull) ---
+TeI = Te * (BASE/82)^bBASE * (KS/0.00055)^bKS * (KG/0.00063)^bKG
+         * (CIRC0/5.8)^bCIRC0 * (SLOPE/0.024)^bSLOPE
+hazard = (p/TeI) * ((t + 1e-6)/TeI)^(p - 1)
+
+DEFINITION:
+Death = {type = event, maxEventNumber = 1, hazard = hazard}
+
+OUTPUT:
+output = {SLD, ANC, Death}

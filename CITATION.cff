@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Joint modelling of tumour dynamics, docetaxel-induced neutropenia and overall survival in second-line NSCLC: Monolix models and R scripts"
+authors:
+  - family-names: Sivakumar
+    given-names: Raksana
+    affiliation: "JSS College of Pharmacy, Ooty, Tamil Nadu, India"
+    email: raksanasivakumar@gmail.com
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+keywords:
+  - pharmacometrics
+  - tumour growth inhibition
+  - joint modelling
+  - myelosuppression
+  - overall survival
+  - Monolix
+  - Project Data Sphere

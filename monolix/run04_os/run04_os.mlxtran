@@ -1,0 +1,57 @@
+<DATAFILE>
+
+[FILEINFO]
+file={path='vital_os.csv'}
+delimiter = comma
+header={ID, TIME, AMT, ADM, DV, YTYPE, CENS, LIMIT, AGE, SEX, BSA}
+
+[CONTENT]
+ID = {use=identifier}
+TIME = {use=time}
+DV = {use=observation, yname='3', type=event}
+YTYPE = {use=observationtype}
+AGE = {use=covariate, type=continuous}
+SEX = {use=covariate, type=categorical}
+BSA = {use=covariate, type=continuous}
+
+<MODEL>
+
+[COVARIATE]
+input = {AGE, BSA, SEX}
+
+SEX = {type=categorical, categories={'0', '1'}}
+
+[INDIVIDUAL]
+input = {Te_pop, p_pop}
+
+DEFINITION:
+Te = {distribution=logNormal, typical=Te_pop, no-variability}
+p = {distribution=logNormal, typical=p_pop, no-variability}
+
+[LONGITUDINAL]
+file = 'os_weibull.txt'
+
+<FIT>
+data = '3'
+model = Death
+
+<PARAMETER>
+Te_pop = {value=420, method=MLE}
+p_pop = {value=1.2, method=MLE}
+
+<MONOLIX>
+
+[TASKS]
+populationParameters()
+individualParameters(method = {conditionalMean, conditionalMode })
+fim(method = StochasticApproximation)
+logLikelihood(method = ImportanceSampling)
+
+[PLOTS]
+run = true
+plots = {indfits = {selected = true}, parameterdistribution = {selected = true}, obspred = {selected = true}, covariancemodeldiagnosis = {selected = true}, covariatemodeldiagnosis = {selected = true}, vpc = {selected = true}, residualsscatter = {selected = true}, residualsdistribution = {selected = true}, randomeffects = {selected = true}, saemresults = {selected = true}}
+
+[SETTINGS]
+GLOBAL:
+exportpath = 'run04_os'
+
